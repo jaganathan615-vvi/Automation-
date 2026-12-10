@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automation Essentials with Jaganathan – Version 2</title>
+<meta name="claude:search" content="Second landing page design for Automation Essentials, a 9-module automation course mentored by Jaganathan. Features an isometric 3D workflow stack in the hero and flip cards that reveal each module's hands-on lab. Sunset and ocean colors. Also called an automation course.">
+<style>
+  :root {
+    --bg: #fffaf5;
+    --ink: #14213d;
+    --muted: #55607a;
+    --surface: #ffffff;
+    --line: #f0e4d8;
+    --sun: #ff7a18;
+    --coral: #ff4e6b;
+    --grape: #7b2ff7;
+    --sea: #00b4d8;
+    --mint: #06d6a0;
+    --gold: #ffc233;
+    --shadow: 0 24px 60px rgba(20,33,61,0.14);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1424; --ink: #f5f3ee; --muted: #a8b1c9; --surface: #182036; --line: #28324d;
+      --shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1424; --ink: #f5f3ee; --muted: #a8b1c9; --surface: #182036; --line: #28324d;
+    --shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .sunset {
+    background: linear-gradient(90deg, var(--sun), var(--coral), var(--grape));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { height: 66px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 900; letter-spacing: -0.02em; font-size: 1.2rem; }
+  .btn {
+    display: inline-block; text-decoration: none; color: #fff; font-weight: 800; padding: 15px 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--sun), var(--coral));
+    box-shadow: 0 6px 0 #c2410c, 0 18px 34px rgba(255,78,107,0.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #c2410c, 0 6px 14px rgba(255,78,107,0.3); }
+  .btn.sm { padding: 10px 18px; font-size: 14px; box-shadow: 0 4px 0 #c2410c; }
+  .btn.alt { background: linear-gradient(135deg, var(--sea), var(--grape)); box-shadow: 0 6px 0 #4c1d95, 0 18px 34px rgba(123,47,247,0.35); }
+
+  .hero { padding: 64px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: center; }
+  .kicker {
+    display: inline-block; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 10px;
+    background: var(--gold); color: #3b2a00; transform: rotate(-2deg);
+  }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.3rem); line-height: 1.02; letter-spacing: -0.035em; margin: 20px 0; font-weight: 900; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 520px; }
+  .actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
+  .mentor {
+    margin-top: 36px; display: inline-flex; gap: 14px; align-items: center; padding: 12px 18px 12px 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+  }
+  .avatar { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-weight: 900; color: #fff; background: linear-gradient(135deg, var(--sea), var(--grape)); }
+  .mentor strong { display: block; line-height: 1.2; }
+  .mentor span { font-size: 13px; color: var(--muted); }
+
+  /* Isometric stack */
+  .iso-wrap { perspective: 1400px; height: 460px; display: grid; place-items: center; }
+  .iso { position: relative; width: 300px; height: 300px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); transition: transform .2s ease-out; }
+  .layer {
+    position: absolute; left: 0; width: 300px; height: 300px; border-radius: 28px; display: grid; place-items: center;
+    color: #fff; font-weight: 900; font-size: 1.3rem; text-align: center; border: 3px solid rgba(255,255,255,0.55);
+    box-shadow: 18px 18px 0 rgba(20,33,61,0.18);
+    animation: hover 5s ease-in-out infinite;
+  }
+  .layer small { display: block; font-size: 13px; font-weight: 600; opacity: .9; }
+  .l1 { background: linear-gradient(135deg, var(--sea), var(--mint)); transform: translateZ(0px); }
+  .l2 { background: linear-gradient(135deg, var(--grape), var(--coral)); transform: translateZ(90px); animation-delay: -1.5s; }
+  .l3 { background: linear-gradient(135deg, var(--sun), var(--gold)); transform: translateZ(180px); animation-delay: -3s; }
+  @keyframes hover { 0%,100% { margin-top: 0; } 50% { margin-top: -14px; } }
+  .node {
+    position: absolute; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 26px;
+    background: var(--surface); box-shadow: 0 12px 24px rgba(20,33,61,0.25); animation: bob 4s ease-in-out infinite;
+  }
+  .n1 { top: 8%; left: 2%; } .n2 { top: 20%; right: 4%; animation-delay: -1s; }
+  .n3 { bottom: 14%; left: 6%; animation-delay: -2s; } .n4 { bottom: 6%; right: 10%; animation-delay: -3s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .iso-box { position: relative; }
+
+  .strip {
+    margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .strip div { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
+  .strip b { display: block; font-size: 2rem; font-weight: 900; }
+  .strip div:nth-child(1) b { color: var(--coral); }
+  .strip div:nth-child(2) b { color: var(--sea); }
+  .strip div:nth-child(3) b { color: var(--grape); }
+  .strip span { font-size: 14px; color: var(--muted); }
+
+  section { padding: 64px 0; }
+  .label { font-weight: 800; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--coral); }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 8px 0 12px; letter-spacing: -0.025em; font-weight: 900; line-height: 1.1; }
+  .sub { color: var(--muted); max-width: 600px; margin: 0 0 34px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); position: relative; }
+  .step .n { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 900; margin-bottom: 14px; }
+  .step:nth-child(1) .n { background: linear-gradient(135deg, var(--sun), var(--coral)); }
+  .step:nth-child(2) .n { background: linear-gradient(135deg, var(--sea), var(--mint)); }
+  .step:nth-child(3) .n { background: linear-gradient(135deg, var(--grape), var(--coral)); }
+  .step:nth-child(4) .n { background: linear-gradient(135deg, var(--gold), var(--sun)); }
+  .step h3 { margin: 0 0 6px; }
+  .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* Flip cards */
+  .flips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; perspective: 1200px; }
+  .flip { height: 200px; position: relative; cursor: pointer; }
+  .flip-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .flip:hover .flip-in, .flip.on .flip-in { transform: rotateY(180deg); }
+  .side {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 24px; padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between; color: #fff; box-shadow: var(--shadow);
+  }
+  .side .num { font-size: 2.6rem; font-weight: 900; opacity: .85; line-height: 1; }
+  .side h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+  .side small { opacity: .9; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .back { transform: rotateY(180deg); justify-content: center; gap: 8px; }
+  .back p { margin: 0; font-size: .95rem; }
+  .f1 .side { background: linear-gradient(135deg, var(--sun), var(--coral)); }
+  .f2 .side { background: linear-gradient(135deg, var(--sea), var(--mint)); }
+  .f3 .side { background: linear-gradient(135deg, var(--grape), var(--coral)); }
+  .f4 .side { background: linear-gradient(135deg, var(--gold), var(--sun)); }
+  .f5 .side { background: linear-gradient(135deg, var(--sea), var(--grape)); }
+  .f6 .side { background: linear-gradient(135deg, var(--mint), var(--sea)); }
+  .f7 .side { background: linear-gradient(135deg, var(--coral), var(--grape)); }
+  .f8 .side { background: linear-gradient(135deg, var(--sun), var(--gold)); }
+  .f9 .side { background: linear-gradient(135deg, var(--grape), var(--sea)); }
+  .tap { display: none; font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+  .who { display: flex; flex-wrap: wrap; gap: 14px; }
+  .who div { padding: 14px 22px; border-radius: 16px; font-weight: 800; background: var(--surface); border: 2px solid var(--line); box-shadow: 0 5px 0 var(--line); }
+  .who div:nth-child(1) { border-color: var(--coral); box-shadow: 0 5px 0 var(--coral); }
+  .who div:nth-child(2) { border-color: var(--sea); box-shadow: 0 5px 0 var(--sea); }
+  .who div:nth-child(3) { border-color: var(--sun); box-shadow: 0 5px 0 var(--sun); }
+  .who div:nth-child(4) { border-color: var(--mint); box-shadow: 0 5px 0 var(--mint); }
+
+  .final {
+    text-align: center; color: #fff; border-radius: 34px; padding: 64px 26px; position: relative; overflow: hidden;
+    background: linear-gradient(120deg, var(--sun), var(--coral) 40%, var(--grape));
+    box-shadow: 0 40px 90px rgba(123,47,247,0.35);
+  }
+  .final h2 { color: #fff; }
+  .final p { max-width: 560px; margin: 0 auto 28px; }
+  .final .btn { background: #fff; color: var(--grape); box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 18px 34px rgba(0,0,0,0.2); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 48px; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .iso-wrap { height: 400px; }
+    .iso { transform: rotateX(58deg) rotateZ(-38deg) scale(.8); }
+    .tap { display: block; }
+  }
+  @media (max-width: 600px) { .strip { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .layer, .node { animation: none; }
+    .flip-in, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="sunset">Automate</span>Lab</div>
+    <a class="btn sm" href="https://rzp.io/rzp/JrlLP9d" target="_blank" rel="noopener">Enroll now</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Learn by building · 9 modules</span>
+        <h1>Let robots do the <span class="sunset">repeat work.</span></h1>
+        <p class="lead">A practical course on no-code workflows, spreadsheets, Python, and AI automation. Learn it, build it, and ship a real automation in your capstone project.</p>
+        <div class="actions">
+          <a class="btn" href="https://rzp.io/rzp/JrlLP9d" target="_blank" rel="noopener">Enroll now</a>
+          <a class="btn alt" href="#modules">Explore modules</a>
+        </div>
+        <div class="mentor">
+          <div class="avatar" aria-hidden="true">J</div>
+          <div><strong>Your mentor: Jaganathan</strong><span>Guiding you through every lab</span></div>
+        </div>
+      </div>
+
+      <div class="iso-box" aria-hidden="true">
+        <div class="iso-wrap">
+          <div class="iso" id="iso">
+            <div class="layer l1"><div>Result<small>Time saved, errors gone</small></div></div>
+            <div class="layer l2"><div>Action<small>Apps, scripts, AI</small></div></div>
+            <div class="layer l3"><div>Trigger<small>Email, form, schedule</small></div></div>
+          </div>
+        </div>
+        <div class="node n1">⚡</div>
+        <div class="node n2">🐍</div>
+        <div class="node n3">📊</div>
+        <div class="node n4">🤖</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><b>9</b><span>Modules, start to finish</span></div>
+      <div><b>9+</b><span>Hands-on labs</span></div>
+      <div><b>1</b><span>Real capstone project</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="label">How it works</div>
+    <h2>From manual to <span class="sunset">automatic</span></h2>
+    <p class="sub">Every lesson follows the same simple loop, so you always know what to do next.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Learn</h3><p>Short, focused lessons on one idea at a time.</p></div>
+      <div class="step"><div class="n">2</div><h3>Build</h3><p>A hands-on lab with a clear before-and-after result.</p></div>
+      <div class="step"><div class="n">3</div><h3>Test</h3><p>Add logging and error handling so it keeps working.</p></div>
+      <div class="step"><div class="n">4</div><h3>Measure</h3><p>Track the time you save and prove the impact.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <div class="label">Curriculum</div>
+    <h2>Nine modules. <span class="sunset">Flip to see each lab.</span></h2>
+    <p class="sub">Hover over a card, or tap it on mobile, to see the hands-on lab you will complete.</p>
+    <div class="flips" id="flips">
+      <div class="flip f1"><div class="flip-in"><div class="side"><div class="num">01</div><div><small>Module</small><h3>Introduction to automation</h3></div></div><div class="side back"><small>Lab</small><p>List ten recurring tasks, score them, and pick one to automate.</p></div></div></div>
+      <div class="flip f2"><div class="flip-in"><div class="side"><div class="num">02</div><div><small>Module</small><h3>No-code workflows</h3></div></div><div class="side back"><small>Lab</small><p>Save form submissions to a spreadsheet and send a confirmation email.</p></div></div></div>
+      <div class="flip f3"><div class="flip-in"><div class="side"><div class="num">03</div><div><small>Module</small><h3>Spreadsheet automation</h3></div></div><div class="side back"><small>Lab</small><p>Clean a messy customer list with formulas and a macro.</p></div></div></div>
+      <div class="flip f4"><div class="flip-in"><div class="side"><div class="num">04</div><div><small>Module</small><h3>Scripting with Python</h3></div></div><div class="side back"><small>Lab</small><p>Sort files by date and schedule the script to run every morning.</p></div></div></div>
+      <div class="flip f5"><div class="flip-in"><div class="side"><div class="num">05</div><div><small>Module</small><h3>Web and browser automation</h3></div></div><div class="side back"><small>Lab</small><p>Collect product names and prices from a practice site into a CSV.</p></div></div></div>
+      <div class="flip f6"><div class="flip-in"><div class="side"><div class="num">06</div><div><small>Module</small><h3>Email and communication</h3></div></div><div class="side back"><small>Lab</small><p>Summarize unread emails each morning and post them to chat.</p></div></div></div>
+      <div class="flip f7"><div class="flip-in"><div class="side"><div class="num">07</div><div><small>Module</small><h3>AI-powered automation</h3></div></div><div class="side back"><small>Lab</small><p>Add an AI step that classifies requests by urgency and routes them.</p></div></div></div>
+      <div class="flip f8"><div class="flip-in"><div class="side"><div class="num">08</div><div><small>Module</small><h3>Build and maintain</h3></div></div><div class="side back"><small>Lab</small><p>Add logging and alerts, then break an input on purpose and fix it.</p></div></div></div>
+      <div class="flip f9"><div class="flip-in"><div class="side"><div class="num">09</div><div><small>Module</small><h3>Capstone project</h3></div></div><div class="side back"><small>Project</small><p>Automate a real process and present your measured results.</p></div></div></div>
+    </div>
+    <div class="tap">Tap a card to flip it.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Who it's for</div>
+    <h2>Made for anyone who wants <span class="sunset">time back</span></h2>
+    <div class="who" style="margin-top:24px">
+      <div>🎓 Students</div>
+      <div>💼 Professionals</div>
+      <div>🏪 Business owners</div>
+      <div>🌱 Beginners</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Your first automation is a few lessons away.</h2>
+      <p>Join Jaganathan's Automation Essentials course and start turning repeated work into workflows that run on their own.</p>
+      <a class="btn" href="https://rzp.io/rzp/JrlLP9d" target="_blank" rel="noopener">Enroll now</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Automation Essentials · Mentored by Jaganathan</div></footer>
+
+<script>
+(function () {
+  // Tap to flip on touch devices
+  document.querySelectorAll('.flip').forEach(function (el) {
+    el.addEventListener('click', function () { el.classList.toggle('on'); });
+  });
+  // Mouse parallax on the isometric stack
+  var iso = document.getElementById('iso');
+  var box = iso && iso.closest('.iso-box');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (iso && box && !reduce) {
+    var scale = window.innerWidth <= 860 ? 0.8 : 1;
+    box.addEventListener('mousemove', function (e) {
+      var r = box.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      iso.style.transform = 'rotateX(' + (58 - y * 16) + 'deg) rotateZ(' + (-38 + x * 22) + 'deg) scale(' + scale + ')';
+    });
+    box.addEventListener('mouseleave', function () {
+      iso.style.transform = 'rotateX(58deg) rotateZ(-38deg) scale(' + scale + ')';
+    });
+  }
+})();
+</script>
+</body>
+</html>
